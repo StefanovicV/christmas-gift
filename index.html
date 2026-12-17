@@ -25,13 +25,14 @@
 
   <script>
     // Light obfuscation only — anyone viewing page source can read this script.
-    const EXPECTED = "snowglobe2026";
-    const IMAGE_URL = "gift-reveal-9x4k2m.jpg";
+    const EXPECTED = "Bober";
+    const EXPECTED_ALT = "Bobr";
+    const IMAGE_URL = "Tea Leaf Party Flyer.png";
 
     document.getElementById("gate").addEventListener("submit", (e) => {
       e.preventDefault();
       const guess = document.getElementById("pw").value.trim();
-      if (guess === EXPECTED) {
+      if (guess.includes(EXPECTED.toLowerCase()) || guess.includes(EXPECTED_ALT.toLowerCase())) {
         document.getElementById("gate").style.display = "none";
         document.getElementById("msg").textContent = "";
         document.getElementById("img").src = IMAGE_URL;
