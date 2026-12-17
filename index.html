@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christmas Surprise</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 4rem auto; padding: 0 1rem; text-align: center; }
+    input, button { font-size: 1rem; padding: 0.6rem 0.9rem; }
+    #gift { display: none; margin-top: 1.5rem; }
+    #gift img { max-width: 100%; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>🎄 Merry Christmas!</h1>
+  <p>Enter the clue/password to unlock your gift:</p>
+  <form id="gate">
+    <input id="pw" type="password" autocomplete="off" required />
+    <button type="submit">Unlock</button>
+  </form>
+  <p id="msg"></p>
+  <div id="gift">
+    <img id="img" alt="Christmas gift reveal" />
+  </div>
+
+  <script>
+    // Light obfuscation only — anyone viewing page source can read this script.
+    const EXPECTED = "snowglobe2026";
+    const IMAGE_URL = "gift-reveal-9x4k2m.jpg";
+
+    document.getElementById("gate").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const guess = document.getElementById("pw").value.trim();
+      if (guess === EXPECTED) {
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("msg").textContent = "";
+        document.getElementById("img").src = IMAGE_URL;
+        document.getElementById("gift").style.display = "block";
+      } else {
+        document.getElementById("msg").textContent = "Not quite—try again!";
+      }
+    });
+  </script>
+</body>
+</html>
